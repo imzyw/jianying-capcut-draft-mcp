@@ -8,6 +8,13 @@
 [![MCP Server](https://img.shields.io/badge/MCP-6%20Tools-a855f7?style=flat-square)](#一mcp-server-接入claude-code--cursor--codex--cline)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Web Tool](https://img.shields.io/badge/Web%20Tool-GitHub%20Pages-2563eb?style=flat-square)](https://imzyw.github.io/jianying-capcut-draft-mcp/)
+[![imzyw/jianying-capcut-draft-mcp MCP server](https://glama.ai/mcp/servers/imzyw/jianying-capcut-draft-mcp/badges/score.svg)](https://glama.ai/mcp/servers/imzyw/jianying-capcut-draft-mcp)
+
+---
+
+## Glama MCP Registry & Online Inspection
+
+You can inspect all 6 MCP tools, view quality/security grades, or test this server online before installing via the **[Glama MCP Server Listing](https://glama.ai/mcp/servers/imzyw/jianying-capcut-draft-mcp)** and [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
