@@ -1,0 +1,39 @@
+{
+  "name": "jianying-capcut-draft-mcp",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Zero-dependency local CLI & MCP Server to batch-assemble AI videos, images, voiceovers, and SRT subtitles into ready-to-open Jianying Pro 5.x/6.x (CapCut Desktop) drafts, DaVinci Resolve / Premiere FCPXML v1.9, and EDL timelines.",
+  "license": "MIT",
+  "homepage": "https://imzyw.github.io/jianying-capcut-draft-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imzyw/jianying-capcut-draft-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "jianying",
+    "capcut",
+    "davinci-resolve",
+    "fcpxml",
+    "edl",
+    "srt",
+    "ai-video",
+    "short-drama",
+    "seedance",
+    "kling",
+    "happywan",
+    "video-editing",
+    "automation"
+  ],
+  "engines": { "node": ">=18" },
+  "bin": {
+    "jy-draft": "./bin/cli.mjs",
+    "jy-draft-mcp": "./bin/mcp-server.mjs"
+  },
+  "files": ["bin", "src", "examples", "glama.json", "smithery.yaml"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "mcp": "node ./bin/mcp-server.mjs"
+  }
+}

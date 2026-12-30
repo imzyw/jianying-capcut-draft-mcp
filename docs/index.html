@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>剪映专业版 5.x/6.x 草稿 & 达芬奇 FCPXML 在线生成器｜imzyw/jianying-capcut-draft-mcp</title>
+  <meta name="description" content="纯前端免安装免费工具：把 AI 漫剧/短视频分镜清单与 SRT 字幕一键转换为剪映专业版 draft_content.json、draft_meta_info.json 与达芬奇 FCPXML v1.9 工程文件。">
+  <style>
+    :root { --bg:#0b1220; --panel:#111a2e; --border:#23314f; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1060px; margin:0 auto; padding:28px 18px 60px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; }
+    h1 { margin:0; font-size:24px; }
+    .sub { color:var(--muted); font-size:14px; margin-top:4px; }
+    .links a { color:var(--accent); text-decoration:none; margin-left:14px; font-size:14px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:780px){ .grid { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+    textarea, input, select { width:100%; background:#08101d; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; }
+    textarea { min-height:210px; resize:vertical; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+    .row > div { flex:1; min-width:140px; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    button { cursor:pointer; border:0; border-radius:8px; padding:10px 16px; font-weight:600; font-size:14px; background:var(--accent); color:#04111d; }
+    button.sec { background:#1e293b; color:var(--text); border:1px solid var(--border); }
+    .status { margin-top:12px; padding:10px 12px; border-radius:8px; background:#091727; border:1px solid var(--border); font-size:13px; color:var(--ok); }
+    .timeline { margin-top:16px; display:flex; flex-direction:column; gap:8px; }
+    .track { display:flex; gap:4px; align-items:center; overflow-x:auto; padding:6px; background:#08101d; border-radius:8px; border:1px solid var(--border); }
+    .track-label { min-width:56px; font-size:12px; color:var(--muted); }
+    .seg { padding:6px 10px; border-radius:6px; font-size:12px; white-space:nowrap; }
+    .seg.v { background:#0c4a6e; border:1px solid #38bdf8; }
+    .seg.a { background:#064e3b; border:1px solid #34d399; }
+    .seg.t { background:#4c1d95; border:1px solid #c084fc; }
+    footer { margin-top:28px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>剪映专业版 5.x/6.x 草稿 &amp; 达芬奇 FCPXML 在线生成器</h1>
+      <div class="sub">MIT 开源免安装 · 纯浏览器本地计算不上传任何数据 · 配套 CLI / MCP 详见 GitHub</div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/imzyw/jianying-capcut-draft-mcp" target="_blank" rel="noopener">GitHub 源码 &amp; MCP</a>
+      <a href="https://ai.gptyw.pro/video.html" target="_blank" rel="noopener">YWave 实时模型算账</a>
+      <a href="https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html" target="_blank" rel="noopener">完整中文教程</a>
+    </div>
+  </header>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="row">
+      <div><label>草稿名称</label><input id="draftName" value="Ep01_AI_Drama"></div>
+      <div><label>画布比例</label><select id="ratio"><option value="9:16">9:16 竖屏 (1080×1920)</option><option value="16:9">16:9 横屏 (1920×1080)</option><option value="1:1">1:1 方屏 (1080×1080)</option></select></div>
+      <div><label>帧率 FPS</label><input id="fps" type="number" value="30" min="15" max="60"></div>
+    </div>
+    <div class="grid">
+      <div>
+        <label>分镜素材 JSON（visual 视频/图片 + audio 配音）</label>
+        <textarea id="manifest">{
+  "visual": [
+    { "title": "镜头01-雨夜开场", "path": "./media/shot_01.mp4", "type": "video", "durationSec": 6.0 },
+    { "title": "镜头02-人物特写", "path": "./media/shot_02.mp4", "type": "video", "durationSec": 5.5 },
+    { "title": "镜头03-定格尾卡", "path": "./media/shot_03.png", "type": "image", "durationSec": 3.0 }
+  ],
+  "audio": [
+    { "title": "旁白01", "path": "./media/vo_01.wav", "durationSec": 5.8, "startSec": 0.2 },
+    { "title": "旁白02", "path": "./media/vo_02.wav", "durationSec": 5.2, "startSec": 6.2 }
+  ]
+}</textarea>
+      </div>
+      <div>
+        <label>SRT 字幕文本（可选，自动写入剪映原生字幕轨）</label>
+        <textarea id="srt">1
+00:00:00,200 --> 00:00:05,800
+霓虹雨夜里，她终于听到了那通迟到三年的来电。
+
+2
+00:00:06,200 --> 00:00:11,400
+不要回头，沿着消防通道往下走。</textarea>
+      </div>
+    </div>
+    <div class="btns">
+      <button id="btnPreview">刷新预览轨道</button>
+      <button id="btnDraft" class="sec">下载 draft_content.json</button>
+      <button id="btnMeta" class="sec">下载 draft_meta_info.json</button>
+      <button id="btnFcpxml" class="sec">下载 timeline.fcpxml (达芬奇/PR)</button>
+    </div>
+    <div id="status" class="status">准备就绪：修改上方 JSON 或 SRT 后点击按钮即可本地下载。</div>
+    <div id="timeline" class="timeline"></div>
+  </div>
+
+  <footer>
+    <span>开源维护：<a href="https://github.com/imzyw" target="_blank" rel="noopener">github.com/imzyw</a> · 姐妹项目：<a href="https://github.com/imzyw/ai-subscription-doctor" target="_blank" rel="noopener">ai-subscription-doctor</a></span>
+    <span>需要 30 并发无限画布原生出片 + 18 项云端 MCP？<a href="https://ai.gptyw.pro/video.html" target="_blank" rel="noopener">查看国内实时价目</a> ｜ <a href="https://studio.imzyw.com/canvas" target="_blank" rel="noopener">Global Infinite Canvas</a></span>
+  </footer>
+</div>
+<script>
+const PLACEHOLDER = '##_draftpath_placeholder_0E685133-18CE-45ED-8CB8-2904A212EC80_##';
+const PRESETS = { '9:16':[1080,1920], '16:9':[1920,1080], '1:1':[1080,1080] };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);})).toUpperCase();
+function parseSrt(raw) {
+  const blocks = String(raw||'').replace(/\r\n/g,'\n').trim().split(/\n{2,}/);
+  const toUs = s => { const m=/^(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})$/.exec(s.trim()); return m ? (((+m[1]*3600+ +m[2]*60+ +m[3])*1000+ +m[4].padEnd(3,'0'))*1000) : null; };
+  return blocks.map(b => {
+    const lines = b.split('\n').map(x=>x.trim()).filter(Boolean);
+    const ti = lines.findIndex(x=>x.includes('-->')); if (ti < 0) return null;
+    const [a,c] = lines[ti].split('-->').map(x=>x.trim().split(/\s+/)[0]);
+    const st = toUs(a), en = toUs(c), text = lines.slice(ti+1).join('\n').trim();
+    return (st!==null && en!==null && en>st && text) ? { startUs:st, durationUs:en-st, text } : null;
+  }).filter(Boolean);
+}
+function buildAll() {
+  const data = JSON.parse(document.getElementById('manifest').value);
+  const name = document.getElementById('draftName').value.trim() || 'AI_Drama';
+  const ratio = document.getElementById('ratio').value;
+  const [width, height] = PRESETS[ratio] || [1080,1920];
+  const fps = Math.max(15, Math.min(60, Number(document.getElementById('fps').value)||30));
+  const cues = parseSrt(document.getElementById('srt').value);
+  const draftId = uid(), nowUs = Date.now()*1000;
+  const vMats=[], aMats=[], tMats=[], speeds=[], vSegs=[], aSegs=[], tSegs=[], metas=[];
+  let vc = 0;
+  (data.visual||[]).forEach((c,i)=>{
+    const mid=uid(), sid=uid(), sp=uid(), dur=Math.max(100000, Math.round((c.durationSec||5)*1e6));
+    const fn = String(i+1).padStart(3,'0') + '_' + (c.path||'clip.mp4').split('/').pop();
+    vMats.push({id:mid,unique_id:uid(),type:c.type==='image'?'photo':'video',path:`${PLACEHOLDER}/media/${fn}`,material_name:c.title||fn,width,height,duration:dur,category_name:'local',has_audio:c.type!=='image'});
+    speeds.push({id:sp,type:'speed',mode:0,speed:1,curve_speed:null});
+    vSegs.push({id:sid,material_id:mid,target_timerange:{start:vc,duration:dur},source_timerange:{start:0,duration:dur},speed:1,volume:1,visible:true,extra_material_refs:[sp]});
+    metas.push({id:mid,metetype:c.type==='image'?'photo':'video',file_Path:`./media/${fn}`,extra_info:c.title||fn,duration:dur,width,height,type:0});
+    vc += dur;
+  });
+  let ac = 0;
+  (data.audio||[]).forEach((c,i)=>{
+    const mid=uid(), sid=uid(), sp=uid(), dur=Math.max(100000, Math.round((c.durationSec||5)*1e6));
+    const st = Number.isFinite(c.startSec) ? Math.round(c.startSec*1e6) : ac;
+    const fn = 'A'+String(i+1).padStart(3,'0') + '_' + (c.path||'vo.wav').split('/').pop();
+    aMats.push({id:mid,type:'extract_music',path:`${PLACEHOLDER}/media/${fn}`,name:c.title||fn,duration:dur,category_name:'local'});
+    speeds.push({id:sp,type:'speed',mode:0,speed:1,curve_speed:null});
+    aSegs.push({id:sid,material_id:mid,target_timerange:{start:st,duration:dur},source_timerange:{start:0,duration:dur},speed:1,volume:1,visible:true,extra_material_refs:[sp]});
+    metas.push({id:mid,metetype:'music',file_Path:`./media/${fn}`,extra_info:c.title||fn,duration:dur,type:0});
+    ac = Math.max(ac, st+dur);
+  });
+  let sc = 0;
+  cues.forEach(q=>{
+    const mid=uid();
+    tMats.push({id:mid,type:'subtitle',content:JSON.stringify({text:q.text,styles:[{range:[0,q.text.length],size:8,fill:{alpha:1,content:{render_type:'solid',solid:{alpha:1,color:[1,1,1]}}}}]}),alignment:1,font_size:8});
+    tSegs.push({id:uid(),material_id:mid,target_timerange:{start:q.startUs,duration:q.durationUs},visible:true,render_index:14000,clip:{alpha:1,scale:{x:1,y:1},transform:{x:0,y:-0.78}},extra_material_refs:[]});
+    sc = Math.max(sc, q.startUs+q.durationUs);
+  });
+  const totalUs = Math.max(vc, ac, sc);
+  const tracks = [{id:uid(),type:'video',flag:0,attribute:0,segments:vSegs}];
+  if (aSegs.length) tracks.push({id:uid(),type:'audio',flag:0,attribute:0,segments:aSegs});
+  if (tSegs.length) tracks.push({id:uid(),type:'text',flag:0,attribute:0,segments:tSegs});
+  const draftContent = { id:draftId, name, fps, duration:totalUs, canvas_config:{width,height,ratio}, version:360000, new_version:'110.0.0', materials:{videos:vMats,audios:aMats,texts:tMats,speeds,effects:[],filters:[],transitions:[],canvases:[],stickers:[]}, tracks };
+  const draftMeta = { draft_id:draftId, draft_name:name, tm_draft_create:nowUs, tm_draft_modified:nowUs, tm_duration:totalUs, draft_materials:[{type:0,value:metas}] };
+  const fcpxml = `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE fcpxml>\n<fcpxml version="1.9">\n  <resources>\n    <format id="r1" name="FFVideoFormat${height}p${fps}" frameDuration="1/${fps}s" width="${width}" height="${height}"/>\n` +
+    vMats.map((m,i)=>`    <asset id="r${i+2}" name="${m.material_name}" src="./media/${m.path.split('/').pop()}" start="0s" duration="${Math.round(m.duration/1e6*fps)}/${fps}s" hasVideo="1" hasAudio="${m.has_audio?1:0}" format="r1"/>`).join('\n') +
+    `\n  </resources>\n  <library><event name="Jianying Draft MCP"><project name="${name}"><sequence format="r1" duration="${Math.round(totalUs/1e6*fps)}/${fps}s"><spine>\n` +
+    vSegs.map((s,i)=>`    <asset-clip ref="r${i+2}" offset="${Math.round(s.target_timerange.start/1e6*fps)}/${fps}s" start="0s" duration="${Math.round(s.target_timerange.duration/1e6*fps)}/${fps}s"/>`).join('\n') +
+    `\n  </spine></sequence></project></event></library>\n</fcpxml>\n`;
+  return { draftContent, draftMeta, fcpxml, totalSec:(totalUs/1e6).toFixed(2), vMats, aMats, cues };
+}
+function renderPreview() {
+  try {
+    const r = buildAll();
+    document.getElementById('status').textContent = `解析成功：总时长 ${r.totalSec}s ｜ 视频 ${r.vMats.length} 段 · 音频 ${r.aMats.length} 段 · 字幕 ${r.cues.length} 条`;
+    const tl = document.getElementById('timeline');
+    tl.innerHTML = `<div class="track"><span class="track-label">视频轨</span>${r.vMats.map(v=>`<span class="seg v">${v.material_name} (${(v.duration/1e6).toFixed(1)}s)</span>`).join('')}</div>` +
+      (r.aMats.length ? `<div class="track"><span class="track-label">音频轨</span>${r.aMats.map(a=>`<span class="seg a">${a.name} (${(a.duration/1e6).toFixed(1)}s)</span>`).join('')}</div>` : '') +
+      (r.cues.length ? `<div class="track"><span class="track-label">字幕轨</span>${r.cues.map(q=>`<span class="seg t">${q.text.slice(0,18)}</span>`).join('')}</div>` : '');
+  } catch (e) {
+    document.getElementById('status').textContent = 'JSON 格式错误：' + e.message;
+  }
+}
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+document.getElementById('btnPreview').onclick = renderPreview;
+document.getElementById('btnDraft').onclick = () => download('draft_content.json', JSON.stringify(buildAll().draftContent, null, 2));
+document.getElementById('btnMeta').onclick = () => download('draft_meta_info.json', JSON.stringify(buildAll().draftMeta, null, 2));
+document.getElementById('btnFcpxml').onclick = () => download('timeline_davinci_premiere.fcpxml', buildAll().fcpxml);
+renderPreview();
+</script>
+</body>
+</html>
