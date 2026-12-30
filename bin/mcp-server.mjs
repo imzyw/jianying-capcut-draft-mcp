@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { scanMediaFolder } from '../src/probe.mjs';
 import { parseSrt } from '../src/srt.mjs';
 import { buildFcpxml, buildEdl, writeDraftBundle, validateDraftDir, RATIO_PRESETS } from '../src/exporters.mjs';
@@ -282,6 +283,14 @@ function startStdioServer() {
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+const isDirectMain = () => {
+  try {
+    return Boolean(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return import.meta.url === `file://${process.argv[1]}`;
+  }
+};
+
+if (isDirectMain()) {
   startStdioServer();
 }

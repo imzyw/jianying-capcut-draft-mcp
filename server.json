@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.imzyw/jianying-capcut-draft-mcp",
+  "title": "Jianying / CapCut & DaVinci Draft MCP",
+  "description": "Batch-assemble AI videos, voiceovers & SRT subtitles into Jianying 5.x/6.x drafts and DaVinci FCPXML.",
+  "version": "1.0.0",
+  "websiteUrl": "https://imzyw.github.io/jianying-capcut-draft-mcp/",
+  "repository": {
+    "url": "https://github.com/imzyw/jianying-capcut-draft-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "jianying-capcut-draft-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
