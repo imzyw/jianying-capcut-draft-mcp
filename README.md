@@ -42,7 +42,20 @@ You can inspect all 6 MCP tools, view quality/security grades, or test this serv
 
 ## 一、MCP Server 接入（Claude Code / Cursor / Codex / Cline）
 
-本机只需 Node.js 18+，克隆后直接填入 MCP 配置，零 `npm install`：
+**推荐方式：一行 `npx` 免克隆秒装（已上架官方 npm `jianying-capcut-draft-mcp`）**：
+
+```json
+{
+  "mcpServers": {
+    "jianying-draft": {
+      "command": "npx",
+      "args": ["-y", "jianying-capcut-draft-mcp"]
+    }
+  }
+}
+```
+
+也可以克隆源码零依赖直跑：
 
 ```json
 {
