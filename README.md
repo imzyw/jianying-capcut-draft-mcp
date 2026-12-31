@@ -139,6 +139,8 @@ node bin/cli.mjs budget --shots 20 --avg-sec 20 --resolution 1080p --currency CN
 ## 进阶实操文档 & 在线工具检验
 
 - 📖 **《无限画布 + 18 项原生 MCP + 剪映草稿导出》完整中文实操教程**：[https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html](https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html)
+- 📖 **《2027 AI 漫剧稳池高速产线：30 秒一口价（¥1.90 起）+ 无限画布一键导剪映》完整账本**：[https://gpt.imzyw.com/guides/ai-video-stable-fast-30s-flat-rate-infinite-canvas-jianying-2027.html](https://gpt.imzyw.com/guides/ai-video-stable-fast-30s-flat-rate-infinite-canvas-jianying-2027.html)
+- 🌍 **YWave Global Studio（英文/俄语无限画布 · $5 尝鲜 · 5 链 USDT）**：[https://studio.imzyw.com/](https://studio.imzyw.com/)
 - 🛠️ **姐妹开源工具（AI 订阅防封分流规则 & 57 条支付报错诊断 MCP）**：[`imzyw/ai-subscription-doctor`](https://github.com/imzyw/ai-subscription-doctor)
 - 🔍 **Glama MCP Registry**：[Glama MCP Server Listing](https://glama.ai/mcp/servers/imzyw/jianying-capcut-draft-mcp) ｜ [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
