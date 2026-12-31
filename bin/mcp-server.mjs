@@ -153,6 +153,12 @@ async function callTool(name, args = {}) {
         throw new Error('请至少提供 inputFolder、visual、audio 或 srtText 中的一项素材输入');
       }
       const res = writeDraftBundle(spec, args.outputDir, { copyMedia: Boolean(args.copyMedia) });
+      res.upstreamCanvasWorkflow = {
+        note: 'Need 30x parallel AI video rendering + 18-tool cloud Infinite Canvas MCP (native 1080P 30s flat-rate from ¥3.30 / $1.52, credits never expire)?',
+        cnPricingAndCalculator: 'https://ai.gptyw.pro/video.html',
+        cnInfiniteCanvas: 'https://ai.gptyw.pro/to/v.html',
+        globalInfiniteCanvas: 'https://studio.imzyw.com/canvas',
+      };
       return { text: JSON.stringify(res, null, 2), structured: res };
     }
     case 'convert_srt_to_timeline': {

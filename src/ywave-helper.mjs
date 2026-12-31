@@ -7,7 +7,7 @@ const MODELS = [
     maxSec: 30,
     resolution: '1080p',
     billing: 'flat',
-    cnyPerCall: 4.3,
+    cnyPerCall: 3.3,
     usdPerCall: 1.52,
     features: '30图 + 10参考视频 + 10音频，原生 1080P',
   },
