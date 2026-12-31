@@ -40,6 +40,18 @@ You can inspect all 6 MCP tools, view quality/security grades, or test this serv
 
 ---
 
+## 不会写代码？把下面这句话发给你的 AI，10 秒自动装好
+
+无论你在用 **Cursor、Claude Code、Codex、Trae 还是 Cline**，直接把下面这段话原封不动发给 AI，它会自动通过 `npx -y jianying-capcut-draft-mcp` 帮你完成 MCP 配置、扫描你的素材文件夹并生成可直接双击打开的剪映草稿：
+
+```text
+请帮我按 GitHub 开源项目 imzyw/jianying-capcut-draft-mcp 的 README 说明，
+通过 npx -y jianying-capcut-draft-mcp 配置好剪映草稿 MCP 服务，
+然后扫描我指定的本地素材文件夹，自动生成剪映专业版 5.x/6.x 草稿并做一遍防错体检。
+```
+
+---
+
 ## 一、MCP Server 接入（Claude Code / Cursor / Codex / Cline）
 
 **推荐方式：一行 `npx` 免克隆秒装（已上架官方 npm `jianying-capcut-draft-mcp`）**：
@@ -124,10 +136,11 @@ node bin/cli.mjs budget --shots 20 --avg-sec 20 --resolution 1080p --currency CN
 
 ## 四、云端一站式无限画布 + 18 项原生 MCP（配套推荐）
 
-本仓库负责**本地零成本剪辑工程组装**，完全免费且不绑定任何上游。如果你同时需要高并发、低成本的 AI 视频与分镜出片产线，可直接搭配我们的云端无限画布（支持单号默认 30 并发、失败自动全额退分、**支持企业/工作室开票、税点自理**）：
+本仓库负责**本地零成本剪辑工程组装**，完全免费且不绑定任何上游。如果你同时在做 AI 漫剧/短剧，希望把**「小说分章 → 官方导演 Skill 锁脸定妆 → 无限画布 30 路并发出片 → 18 项原生 MCP 托管 → 一键导出剪映草稿 ZIP」**直接跑通在同一块画布里，可直接搭配我们的云端工作台 **YWave**（单号默认 30 并发不拒单、失败与拦截 100% 自动全额退分、**支持企业/工作室开票、税点客户自理**）：
 
-- **国内创作者与漫剧工作室**：
-  - 🎬 **公开实时价目与按秒/一口价算账器**：[https://ai.gptyw.pro/video.html](https://ai.gptyw.pro/video.html)（Seedance 2.6 原生 1080P 30s 一口价 ¥4.30 · MAGI 2.5 1080P ¥3.50 · HappyWan 45s ¥3.90–¥6.30 · ¥10 起充永不过期）
+- **国内创作者与漫剧工作室（免月卡 · ¥10 起充永不过期）**：
+  - 🎬 **实时价目与按秒/一口价算账器**：[https://ai.gptyw.pro/video.html](https://ai.gptyw.pro/video.html)（Seedance 2.6 原生 1080P 30s 一口价 **¥3.30** 合 ¥0.11/秒 · MAGI 2.5 1080P **¥3.50** · HappyWan 45s **¥3.90–¥6.30** · 1K 分镜图 **¥0.04/张**）
+  - ⚡ **一键直达国内无限画布工作台**：[https://ai.gptyw.pro/to/v.html](https://ai.gptyw.pro/to/v.html)
   - 📖 **《无限画布 + 18 项原生 MCP + 剪映草稿导出》完整中文实操教程**：[https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html](https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html)
 - **Global Creators (EN / RU · Card / Apple Pay / 0% USDT +5% Bonus)**:
   - 🌐 **Browser Infinite Canvas & Hosted 16-Tool Streamable HTTP MCP**: [https://studio.imzyw.com/canvas](https://studio.imzyw.com/canvas) (`POST https://studio.imzyw.com/api/mcp`)
