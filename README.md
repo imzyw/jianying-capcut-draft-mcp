@@ -8,13 +8,6 @@
 [![MCP Server](https://img.shields.io/badge/MCP-6%20Tools-a855f7?style=flat-square)](#一mcp-server-接入claude-code--cursor--codex--cline)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Web Tool](https://img.shields.io/badge/Web%20Tool-GitHub%20Pages-2563eb?style=flat-square)](https://imzyw.github.io/jianying-capcut-draft-mcp/)
-[![imzyw/jianying-capcut-draft-mcp MCP server](https://glama.ai/mcp/servers/imzyw/jianying-capcut-draft-mcp/badges/score.svg)](https://glama.ai/mcp/servers/imzyw/jianying-capcut-draft-mcp)
-
----
-
-## Glama MCP Registry & Online Inspection
-
-You can inspect all 6 MCP tools, view quality/security grades, or test this server online before installing via the **[Glama MCP Server Listing](https://glama.ai/mcp/servers/imzyw/jianying-capcut-draft-mcp)** and [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
@@ -29,6 +22,13 @@ You can inspect all 6 MCP tools, view quality/security grades, or test this serv
 - **SRT 字幕自动挂轨**：自动解析 `.srt` 字幕时间轴并写入剪映原生文本轨道；
 - **草稿防错自检**：校验任意剪映草稿的 `material_id` 引用完整性、轨道片段重叠与缺失素材路径；
 - **AI 编程助手直接调用（6 项 MCP 工具）**：一句话让 Claude Code / Cursor / Codex 把本地素材组装成可双击打开的剪映工程。
+
+### AI 漫剧上下游两步闭环（本地免费拼草稿 + 可选云端出片画布）
+
+| 生产环节 | 常见痛点 | 推荐方案 |
+| :--- | :--- | :--- |
+| **上游：批量生成分镜与视频** | 多网页切窗、排队限流、按秒计费一条 30 秒动辄 ¥45+ | 可搭配 **YWave 无限画布**（30 路并发不拒单 · 18 项原生 MCP · 失败全额退分 · Seedance 2.6 原生 1080P 30s 一口价 **¥3.30** / MAGI 2.5 **¥3.50** / 1K 图 **¥0.04** · 支持企业开票税点客户自理）<br/>👉 **[20 镜实时算账与价目页](https://ai.gptyw.pro/video.html)** ｜ **[直达国内无限画布](https://ai.gptyw.pro/to/v.html)** ｜ **[Global Studio (EN/RU)](https://studio.imzyw.com/canvas)** |
+| **下游：素材拼进剪映时间轴** | 手动拖 30 段视频、改第 7 镜整条字幕轨全错位 | **本开源项目（MIT 免费 · 纯本地零依赖）**：一行 `npx -y jianying-capcut-draft-mcp` 几秒自动出剪映 5.x/6.x 草稿 + 达芬奇 `.fcpxml` |
 
 ---
 
@@ -134,20 +134,13 @@ node bin/cli.mjs budget --shots 20 --avg-sec 20 --resolution 1080p --currency CN
 
 ---
 
-## 四、云端一站式无限画布 + 18 项原生 MCP（配套推荐）
-
-本仓库负责**本地零成本剪辑工程组装**，完全免费且不绑定任何上游。如果你同时在做 AI 漫剧/短剧，希望把**「小说分章 → 官方导演 Skill 锁脸定妆 → 无限画布 30 路并发出片 → 18 项原生 MCP 托管 → 一键导出剪映草稿 ZIP」**直接跑通在同一块画布里，可直接搭配我们的云端工作台 **YWave**（单号默认 30 并发不拒单、失败与拦截 100% 自动全额退分、**支持企业/工作室开票、税点客户自理**）：
-
-- **国内创作者与漫剧工作室（免月卡 · ¥10 起充永不过期）**：
-  - 🎬 **实时价目与按秒/一口价算账器**：[https://ai.gptyw.pro/video.html](https://ai.gptyw.pro/video.html)（Seedance 2.6 原生 1080P 30s 一口价 **¥3.30** 合 ¥0.11/秒 · MAGI 2.5 1080P **¥3.50** · HappyWan 45s **¥3.90–¥6.30** · 1K 分镜图 **¥0.04/张**）
-  - ⚡ **一键直达国内无限画布工作台**：[https://ai.gptyw.pro/to/v.html](https://ai.gptyw.pro/to/v.html)
-  - 📖 **《无限画布 + 18 项原生 MCP + 剪映草稿导出》完整中文实操教程**：[https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html](https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html)
-- **Global Creators (EN / RU · Card / Apple Pay / 0% USDT +5% Bonus)**:
-  - 🌐 **Browser Infinite Canvas & Hosted 16-Tool Streamable HTTP MCP**: [https://studio.imzyw.com/canvas](https://studio.imzyw.com/canvas) (`POST https://studio.imzyw.com/api/mcp`)
-- **姐妹开源工具（`github.com/imzyw`）**：
-  - 🛠️ **AI 订阅防封分流规则 & 57 条支付报错诊断 MCP**：[`imzyw/ai-subscription-doctor`](https://github.com/imzyw/ai-subscription-doctor)
-
 ---
+
+## 进阶实操文档 & 在线工具检验
+
+- 📖 **《无限画布 + 18 项原生 MCP + 剪映草稿导出》完整中文实操教程**：[https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html](https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html)
+- 🛠️ **姐妹开源工具（AI 订阅防封分流规则 & 57 条支付报错诊断 MCP）**：[`imzyw/ai-subscription-doctor`](https://github.com/imzyw/ai-subscription-doctor)
+- 🔍 **Glama MCP Registry**：[Glama MCP Server Listing](https://glama.ai/mcp/servers/imzyw/jianying-capcut-draft-mcp) ｜ [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## License
 
