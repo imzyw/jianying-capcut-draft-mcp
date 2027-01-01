@@ -114,7 +114,7 @@ test('validateDraftDir catches overlapping video clips and missing material_id',
 test('estimates 20-shot drama budget in CNY and USD', () => {
   const cn = estimateDramaBudget({ shots: 20, avgSec: 20, resolution: '1080p', currency: 'CNY' });
   assert.equal(cn.currency, 'CNY');
-  assert.ok(cn.options.some(o => o.id === 'seedance-2.6-1080p-flat' && o.savingsVsMeteredPct > 70));
+  assert.ok(cn.options.some(o => o.id === 'seedance-2.6-720p-flat' && o.savingsVsMeteredPct > 70));
   const usd = estimateDramaBudget({ shots: 10, avgSec: 30, resolution: '1080p', currency: 'USD' });
   assert.equal(usd.currency, 'USD');
   assert.ok(usd.options.some(o => o.id === 'magi-2.5-1080p-flat'));

@@ -1,45 +1,35 @@
-export const PRICING_SNAPSHOT_DATE = '2026-12-31';
+export const PRICING_SNAPSHOT_DATE = '2027-01-01';
 
 const MODELS = [
   {
-    id: 'seedance-2.6-1080p-flat',
-    name: 'Seedance 2.6 原生 1080P 全参（4–30s 一口价）',
-    maxSec: 30,
-    resolution: '1080p',
-    billing: 'flat',
-    cnyPerCall: 3.3,
-    usdPerCall: 1.52,
-    features: '30图 + 10参考视频 + 10音频，原生 1080P',
-  },
-  {
     id: 'magi-2.5-1080p-flat',
-    name: 'MAGI 2.5 原生 1080P 全参（4–30s 一口价）',
+    name: 'MAGI 2.5 1080P（4–30s 一口价 · 弹性稳池）',
     maxSec: 30,
     resolution: '1080p',
     billing: 'flat',
     cnyPerCall: 3.5,
     usdPerCall: 1.24,
-    features: '支持首尾帧锁定 + 50图/10参考视频/10音频',
+    features: '支持首尾帧锁定 + 50图/10参考视频/10音频（7.0 Cr）',
   },
   {
     id: 'seedance-2.6-720p-flat',
-    name: 'Seedance 2.6 720P 满血稳池（5–30s 一口价）',
+    name: 'Seedance 2.6 Pro 720P 满血稳池（5–30s 一口价）',
     maxSec: 30,
     resolution: '720p',
     billing: 'flat',
     cnyPerCall: 4.2,
     usdPerCall: 1.48,
-    features: '≥15秒即优于按秒计费，30图 + 10音频',
+    features: '≥15秒即优于按秒计费，30图 + 10音频（8.4 Cr）',
   },
   {
     id: 'seedance-2.5-flat',
-    name: 'Seedance 2.5 满血 30s 一口价（480P / 720P）',
+    name: 'Seedance 2.5 30s 一口价（480P / 720P）',
     maxSec: 30,
-    resolution: '480p',
+    resolution: '720p',
     billing: 'flat',
-    cnyPerCall: 2.9,
-    usdPerCall: 1.03,
-    features: '低成本 480P 试镜（720P 为 ¥4.10）',
+    cnyPerCall: 4.1,
+    usdPerCall: 1.45,
+    features: '低成本长镜稳池（480P 6.0 Cr / 720P 8.2 Cr，30图 + 10音频）',
   },
   {
     id: 'seedance-2.6-flash-flat',
@@ -49,7 +39,7 @@ const MODELS = [
     billing: 'flat',
     cnyPerCall: 2.8,
     usdPerCall: 0.99,
-    features: '高频日更与口播主力（480P 仅 ¥1.90，按秒 ¥0.09–¥0.11/s）',
+    features: '高频日更与口播主力（480P 3.8 Cr / $0.67 USDT，720P 5.6 Cr / $0.99 USDT）',
   },
   {
     id: 'happywan-45s-flat',
@@ -59,7 +49,7 @@ const MODELS = [
     billing: 'flat',
     cnyPerCall: 6.3,
     usdPerCall: 2.23,
-    features: '45 秒一镜到底长叙事（480P ¥3.90 · 720P ¥5.10）',
+    features: '45 秒一镜到底长叙事（480P $1.38 · 720P $1.80 · 1080P $2.23 USDT）',
   },
   {
     id: 'seedance-2.0-fast-15s',
@@ -68,8 +58,8 @@ const MODELS = [
     resolution: '720p',
     billing: 'flat',
     cnyPerCall: 0.9,
-    usdPerCall: 0.16,
-    features: '¥10 可出 11 条 15 秒短视频，极速破冰',
+    usdPerCall: 0.39,
+    features: '2.2 Cr 极速短镜头（≤15s 预算首选）',
   },
 ];
 
@@ -121,7 +111,7 @@ export function estimateDramaBudget({
     options,
     livePricingUrl: curr === 'USD' ? 'https://studio.imzyw.com/canvas' : 'https://ai.gptyw.pro/video.html',
     guideUrl: curr === 'USD'
-      ? 'https://gpt.imzyw.com/guides/ai-video-infinite-canvas-mcp-server-capcut-davinci-export-2026.html'
+      ? 'https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html'
       : 'https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html',
     note: curr === 'USD'
       ? 'No monthly subscription required. Hosted 16-tool Canvas MCP available at https://studio.imzyw.com/api/mcp.'

@@ -27,7 +27,7 @@
 
 | 生产环节 | 常见痛点 | 推荐方案 |
 | :--- | :--- | :--- |
-| **上游：批量生成分镜与视频** | 多网页切窗、排队限流、按秒计费一条 30 秒动辄 ¥45+ | 可搭配 **YWave 无限画布**（30 路并发不拒单 · 18 项原生 MCP · 失败全额退分 · Seedance 2.6 原生 1080P 30s 一口价 **¥3.30** / MAGI 2.5 **¥3.50** / 1K 图 **¥0.04** · 支持企业开票税点客户自理）<br/>👉 **[20 镜实时算账与价目页](https://ai.gptyw.pro/video.html)** ｜ **[直达国内无限画布](https://ai.gptyw.pro/to/v.html)** ｜ **[Global Studio (EN/RU)](https://studio.imzyw.com/canvas)** |
+| **上游：批量生成分镜与视频** | 多网页切窗、排队限流、按秒计费长镜成本高 | 任意本地或云端视频源均可用；若需要批量稳池出片，可参考 **[YWave Global Studio](https://studio.imzyw.com/)**（30s/45s 一口价、失败全额退分、支持企业开票税点自理）或查看 **[2027 五家 API 实测价目对比](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)** |
 | **下游：素材拼进剪映时间轴** | 手动拖 30 段视频、改第 7 镜整条字幕轨全错位 | **本开源项目（MIT 免费 · 纯本地零依赖）**：一行 `npx -y jianying-capcut-draft-mcp` 几秒自动出剪映 5.x/6.x 草稿 + 达芬奇 `.fcpxml` |
 
 ---
@@ -140,7 +140,7 @@ node bin/cli.mjs budget --shots 20 --avg-sec 20 --resolution 1080p --currency CN
 
 - 📖 **《无限画布 + 18 项原生 MCP + 剪映草稿导出》完整中文实操教程**：[https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html](https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html)
 - 📖 **《2027 AI 漫剧稳池高速产线：30 秒一口价（¥1.90 起）+ 无限画布一键导剪映》完整账本**：[https://gpt.imzyw.com/guides/ai-video-stable-fast-30s-flat-rate-infinite-canvas-jianying-2027.html](https://gpt.imzyw.com/guides/ai-video-stable-fast-30s-flat-rate-infinite-canvas-jianying-2027.html)
-- 🌍 **YWave Global Studio（英文/俄语无限画布 · $5 尝鲜 · 5 链 USDT）**：[https://studio.imzyw.com/](https://studio.imzyw.com/)
+- 📖 **2027 五家 AI 视频 API 实测基准与 15 秒盈亏路由（英文参考）**：[Seedance 2.6 API Pricing (2027): GenMagic, PoYo & fal.ai vs YWave](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html) ｜ [YWave Global Studio](https://studio.imzyw.com/)
 - 🛠️ **姐妹开源工具（AI 订阅防封分流规则 & 57 条支付报错诊断 MCP）**：[`imzyw/ai-subscription-doctor`](https://github.com/imzyw/ai-subscription-doctor)
 - 🔍 **Glama MCP Registry**：[Glama MCP Server Listing](https://glama.ai/mcp/servers/imzyw/jianying-capcut-draft-mcp) ｜ [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 

@@ -102,7 +102,7 @@ const TOOLS = [
   },
   {
     name: 'estimate_drama_budget',
-    description: '测算一部多镜头 AI 漫剧/短视频在不同模型（Seedance 2.6 原生 1080P / MAGI 2.5 / HappyWan 45s / 2.6 Flash 等）下的满血一口价折合单秒成本与对比按秒官转的省钱比例（支持 CNY / USD）。',
+    description: '测算一部多镜头 AI 漫剧/短视频在不同模型（Seedance 2.6 稳池 / MAGI 2.5 / HappyWan 45s / 2.6 Flash 等）下的满血一口价折合单秒成本与对比按秒官转的省钱比例（支持 CNY / USD）。',
     inputSchema: {
       type: 'object',
       properties: {
@@ -154,10 +154,11 @@ async function callTool(name, args = {}) {
       }
       const res = writeDraftBundle(spec, args.outputDir, { copyMedia: Boolean(args.copyMedia) });
       res.upstreamCanvasWorkflow = {
-        note: 'Need 30x parallel AI video rendering + 18-tool cloud Infinite Canvas MCP (native 1080P 30s flat-rate from ¥3.30 / $1.52, credits never expire)?',
+        note: 'Need batch AI video rendering + 16-tool Hosted Canvas MCP (stable 30s flat-rate pools, credits never expire)?',
         cnPricingAndCalculator: 'https://ai.gptyw.pro/video.html',
         cnInfiniteCanvas: 'https://ai.gptyw.pro/to/v.html',
-        globalInfiniteCanvas: 'https://studio.imzyw.com/canvas',
+        globalInfiniteCanvas: 'https://studio.imzyw.com/',
+        benchmarkGuide: 'https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html',
       };
       return { text: JSON.stringify(res, null, 2), structured: res };
     }
