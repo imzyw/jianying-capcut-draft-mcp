@@ -27,7 +27,7 @@
 
 | 生产环节 | 常见痛点 | 推荐方案 |
 | :--- | :--- | :--- |
-| **上游：批量生成分镜与视频** | 多网页切窗、排队限流、按秒计费长镜成本高 | 任意本地或云端视频源均可用；若需要批量稳池出片，可参考 **[YWave Global Studio](https://studio.imzyw.com/)**（30s/45s 一口价、失败全额退分、支持企业开票税点自理）或查看 **[2027 五家 API 实测价目对比](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)** |
+| **上游：批量生成分镜与视频** | 多网页切窗、排队限流、按秒计费长镜成本高 | 任意本地或云端视频源均可用；国内可直达 **[YWave 实时模型广场 (`yw.ljvideo.cn/models`)](https://yw.ljvideo.cn/models)**（`1 积分 = ¥1.00`：720P 旗舰 Seedance 2.6 30s `¥4.20` · 2.6 Flash `¥1.90/¥2.80` · HappyWan 45s `¥3.90/¥5.10/¥6.30` · MAGI 2.5 1080P `¥3.50`）、**[AI 创作台](https://yw.ljvideo.cn/studio)**、**[无限画布与 18 项原生 MCP](https://video.imzyw.com/canvas-mcp)** 及 **[国内全网换算比价总表](https://video.imzyw.com/yw-models)**；海外可参考 **[YWave Global Studio](https://studio.imzyw.com/)** 与 **[2027 五家 API 实测价目对比](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)**（失败全额退分 · 支持企业开票税点自理） |
 | **下游：素材拼进剪映时间轴** | 手动拖 30 段视频、改第 7 镜整条字幕轨全错位 | **本开源项目（MIT 免费 · 纯本地零依赖）**：一行 `npx -y jianying-capcut-draft-mcp` 几秒自动出剪映 5.x/6.x 草稿 + 达芬奇 `.fcpxml` |
 
 ---
@@ -136,8 +136,21 @@ node bin/cli.mjs budget --shots 20 --avg-sec 20 --resolution 1080p --currency CN
 
 ---
 
-## 进阶实操文档 & 在线工具检验
+## 进阶实操文档 & 2027-01-02 国内 YWave 实时价目（`1 积分 = ¥1.00 人民币`）
 
+> 实时换算总表：[video.imzyw.com/yw-models](https://video.imzyw.com/yw-models) ｜ 实时模型广场：[yw.ljvideo.cn/models](https://yw.ljvideo.cn/models) ｜ AI 创作台：[yw.ljvideo.cn/studio](https://yw.ljvideo.cn/studio) ｜ 无限画布实战教程：[yw.ljvideo.cn/help/canvas-workflow](https://yw.ljvideo.cn/help/canvas-workflow) ｜ 无限画布与 18 项原生 MCP：[video.imzyw.com/canvas-mcp](https://video.imzyw.com/canvas-mcp)
+
+| 主力模型（点击直达公开页） | Model ID | 国内实时价（`1 积分 = ¥1.00`） | 典型漫剧定位 |
+| :--- | :--- | :--- | :--- |
+| **[Seedance 2.6 Pro 30s（720P 旗舰稳池）](https://yw.ljvideo.cn/models/model-1797839494588339)** | `model-1797839494588339` | **`¥4.20/条`** | 720P 满血 30 秒稳池主力（`≥15s` 必选一口价） |
+| **[Seedance 2.6 Flash 30s（极速高性价比）](https://yw.ljvideo.cn/models/model-392334768842175204)** | `model-392334768842175204` | **`¥1.90` (480P) / `¥2.80` (720P)** | 高频日更、口播与批量分镜主力 |
+| **[HappyWan 45s（超长镜稳池）](https://yw.ljvideo.cn/models/model-391156574416556714)** | `model-391156574416556714` | **`¥3.90` / `¥5.10` / `¥6.30`** | 45 秒一镜到底长叙事（480P / 720P / 1080P） |
+| **[Seedance 2.5 30s（稳快热备）](https://yw.ljvideo.cn/models/model-383098755454392198)** | `model-383098755454392198` | **`¥3.00` (480P) / `¥4.10` (720P)** | 低成本 480P 试镜与 720P 稳池热备 |
+| **[MAGI 2.5 1080P（30s 全参特惠池）](https://yw.ljvideo.cn/models/model-396365914364173362)** | `model-396365914364173362` | **`¥3.50/条`** | 原生 1080P + 首尾帧 + 50 图/10 视/10 音（弹性特惠池） |
+| **[可灵 Kling 4.5（480P / 1080P）](https://yw.ljvideo.cn/models/model-390902319505469232)** | `model-390902319505469232` | **`¥0.16` / `¥0.47/秒`** | 免月卡按秒直出精准首尾帧 |
+| **[Seedance 2.0 Fast 15s（短镜省钱）](https://yw.ljvideo.cn/models/model-380964836437125373)** | `model-380964836437125373` | **`¥1.10/条`** | 4–15 秒极速试镜（720P） |
+
+- 🌐 **无限画布 + 18 项原生 MCP 导剪映专题页**：[https://video.imzyw.com/canvas-mcp](https://video.imzyw.com/canvas-mcp) ｜ [深度复刻中心 (`yw.ljvideo.cn/deep-replication`)](https://yw.ljvideo.cn/deep-replication) ｜ [Open v1 API 文档 (`yw.ljvideo.cn/api-docs`)](https://yw.ljvideo.cn/api-docs)
 - 📖 **《无限画布 + 18 项原生 MCP + 剪映草稿导出》完整中文实操教程**：[https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html](https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html)
 - 📖 **《2027 AI 漫剧稳池高速产线：30 秒一口价（¥1.90 起）+ 无限画布一键导剪映》完整账本**：[https://gpt.imzyw.com/guides/ai-video-stable-fast-30s-flat-rate-infinite-canvas-jianying-2027.html](https://gpt.imzyw.com/guides/ai-video-stable-fast-30s-flat-rate-infinite-canvas-jianying-2027.html)
 - 📖 **2027 五家 AI 视频 API 实测基准与 15 秒盈亏路由（英文参考）**：[Seedance 2.6 API Pricing (2027): GenMagic, PoYo & fal.ai vs YWave](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html) ｜ [YWave Global Studio](https://studio.imzyw.com/)

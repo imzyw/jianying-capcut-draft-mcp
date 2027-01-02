@@ -1,4 +1,4 @@
-export const PRICING_SNAPSHOT_DATE = '2027-01-01';
+export const PRICING_SNAPSHOT_DATE = '2027-01-02';
 
 const MODELS = [
   {
@@ -29,7 +29,7 @@ const MODELS = [
     billing: 'flat',
     cnyPerCall: 4.1,
     usdPerCall: 1.45,
-    features: '低成本长镜稳池（480P 6.0 Cr / 720P 8.2 Cr，30图 + 10音频）',
+    features: '低成本长镜稳池（国内 480P ¥3.00 / 720P ¥4.10 · 海外 5.8/8.2 Cr，30图 + 10音频）',
   },
   {
     id: 'seedance-2.6-flash-flat',
@@ -57,9 +57,9 @@ const MODELS = [
     maxSec: 15,
     resolution: '720p',
     billing: 'flat',
-    cnyPerCall: 0.9,
+    cnyPerCall: 1.1,
     usdPerCall: 0.39,
-    features: '2.2 Cr 极速短镜头（≤15s 预算首选）',
+    features: '国内 ¥1.10 / 海外 2.2 Cr 极速短镜头（≤15s 预算首选）',
   },
 ];
 
@@ -109,12 +109,12 @@ export function estimateDramaBudget({
     imageCost,
     meteredBaselineVideoOnly: meteredBaseline,
     options,
-    livePricingUrl: curr === 'USD' ? 'https://studio.imzyw.com/canvas' : 'https://ai.gptyw.pro/video.html',
+    livePricingUrl: curr === 'USD' ? 'https://studio.imzyw.com/canvas' : 'https://yw.ljvideo.cn/models',
     guideUrl: curr === 'USD'
       ? 'https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html'
-      : 'https://gpt.imzyw.com/guides/ai-video-infinite-canvas-18-mcp-jianying-draft-export-guide-2026.html',
+      : 'https://video.imzyw.com/canvas-mcp',
     note: curr === 'USD'
       ? 'No monthly subscription required. Hosted 16-tool Canvas MCP available at https://studio.imzyw.com/api/mcp.'
-      : '¥10 起充永不过期、失败自动全额退分，支持企业/工作室开票（税点自理）；无限画布内置 18 项原生 MCP 可直接导出剪映草稿。',
+      : '1 积分 = ¥1.00 人民币，¥10 起充永不过期、失败自动全额退分，支持企业/工作室开票（税点自理）；全网换算表见 https://video.imzyw.com/yw-models ，画布实战教程见 https://yw.ljvideo.cn/help/canvas-workflow 。',
   };
 }
